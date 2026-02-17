@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Naukri Career Hub</title>
+    <link rel="stylesheet" href="../static/css/main.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-text">NAUKRI</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/dashboard" class="nav-link active">Dashboard</a></li>
+                <li class="nav-item"><a href="/jobs" class="nav-link">Jobs</a></li>
+                <li class="nav-item"><a href="/applications" class="nav-link">Applications</a></li>
+                <li class="nav-item"><a href="/profile" class="nav-link">Profile</a></li>
+                <li class="nav-item"><a href="/logout" class="nav-link logout">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-main">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-card">
+                <div class="user-avatar">{{ user_name[0].upper() }}{{ user_name.split()[-1][0].upper() if
+                    user_name.split()|length > 1 else '' }}</div>
+                <h3>{{ user_name }}</h3>
+                <p>{{ user_email }}</p>
+                <a href="/profile" class="btn-secondary">View Profile</a>
+            </div>
+
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">📊</span>
+                    <div>
+                        <p class="stat-label">Profile Strength</p>
+                        <p class="stat-value">85%</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">👁️</span>
+                    <div>
+                        <p class="stat-label">Profile Views</p>
+                        <p class="stat-value">156</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-menu">
+                <h4>Navigation</h4>
+                <a href="/dashboard" class="sidebar-link active">
+                    <span class="icon">📈</span>Dashboard
+                </a>
+                <a href="/jobs" class="sidebar-link">
+                    <span class="icon">💼</span>Browse Jobs
+                </a>
+                <a href="/applications" class="sidebar-link">
+                    <span class="icon">📋</span>Applications
+                </a>
+                <a href="/profile" class="sidebar-link">
+                    <span class="icon">👤</span>My Profile
+                </a>
+                <a href="#" class="sidebar-link">
+                    <span class="icon">⚙️</span>Settings
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <h1>Welcome back, {{ user_name.split()[0] }}! 👋</h1>
+                <p>Here's what's happening with your job search</p>
+            </section>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Total Applications</h3>
+                        <span class="stat-icon-lg">📤</span>
+                    </div>
+                    <p class="stat-number">24</p>
+                    <p class="stat-change">↑ 5 this week</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Shortlisted</h3>
+                        <span class="stat-icon-lg">⭐</span>
+                    </div>
+                    <p class="stat-number">5</p>
+                    <p class="stat-change">2 new this week</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Interview Calls</h3>
+                        <span class="stat-icon-lg">📞</span>
+                    </div>
+                    <p class="stat-number">2</p>
+                    <p class="stat-change">1 scheduled</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3>Profile Views</h3>
+                        <span class="stat-icon-lg">👁️</span>
+                    </div>
+                    <p class="stat-number">156</p>
+                    <p class="stat-change">↑ 23 this week</p>
+                </div>
+            </section>
+
+            <!-- Recent Applications -->
+            <section class="dashboard-section">
+                <h2>Recent Applications</h2>
+                <div class="applications-list">
+                    <div class="app-item">
+                        <div class="app-info">
+                            <h4>Senior Python Developer</h4>
+                            <p>TechCorp Inc • New York</p>
+                            <span class="status-badge status-applied">Applied</span>
+                        </div>
+                        <p class="app-date">2 days ago</p>
+                    </div>
+
+                    <div class="app-item">
+                        <div class="app-info">
+                            <h4>Full Stack Engineer</h4>
+                            <p>StartupX • Remote</p>
+                            <span class="status-badge status-shortlisted">Shortlisted</span>
+                        </div>
+                        <p class="app-date">5 days ago</p>
+                    </div>
+
+                    <div class="app-item">
+                        <div class="app-info">
+                            <h4>Frontend Developer</h4>
+                            <p>WebInnovate • San Francisco</p>
+                            <span class="status-badge status-interview">Interview</span>
+                        </div>
+                        <p class="app-date">1 week ago</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommended Jobs -->
+            <section class="dashboard-section">
+                <h2>Recommended Jobs For You</h2>
+                <div class="job-cards-grid">
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3>DevOps Engineer</h3>
+                            <span class="match-badge">92% Match</span>
+                        </div>
+                        <p class="job-company">CloudSys Inc</p>
+                        <p class="job-location">🌐 Seattle, WA</p>
+                        <p class="job-salary">💰 $130k - $160k</p>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Kubernetes</span>
+                            <span class="skill-tag">AWS</span>
+                        </div>
+                        <button class="btn-primary">Apply Now</button>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3>Data Scientist</h3>
+                            <span class="match-badge">88% Match</span>
+                        </div>
+                        <p class="job-company">DataAI Inc</p>
+                        <p class="job-location">🌐 Boston, MA</p>
+                        <p class="job-salary">💰 $115k - $150k</p>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">ML</span>
+                            <span class="skill-tag">TensorFlow</span>
+                        </div>
+                        <button class="btn-primary">Apply Now</button>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3>UI/UX Designer</h3>
+                            <span class="match-badge">85% Match</span>
+                        </div>
+                        <p class="job-company">DesignStudio</p>
+                        <p class="job-location">🌐 Los Angeles, CA</p>
+                        <p class="job-salary">💰 $90k - $120k</p>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">UI Design</span>
+                            <span class="skill-tag">UX</span>
+                        </div>
+                        <button class="btn-primary">Apply Now</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../static/js/emoji-styler.js"></script>
+    <script src="../static/js/main.js"></script>
+</body>
+
+</html>

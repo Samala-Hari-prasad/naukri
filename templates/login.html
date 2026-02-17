@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Naukri Job Portal</title>
+    <link rel="stylesheet" href="../static/css/login.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Naukri</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#">About</a>
+                <a href="#">Browse Companies</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Login Container -->
+    <main class="login-container">
+        <div class="login-wrapper">
+            <!-- Left Section - Welcome Message -->
+            <div class="login-left">
+                <div class="welcome-content">
+                    <h2>Welcome back!</h2>
+                    <p>Your dream job is waiting for you. Login to explore amazing career opportunities.</p>
+                    <div class="features">
+                        <div class="feature-item">
+                            <span class="icon">✓</span>
+                            <p>Lakhs of jobs available</p>
+                        </div>
+                        <div class="feature-item">
+                            <span class="icon">✓</span>
+                            <p>Apply with one click</p>
+                        </div>
+                        <div class="feature-item">
+                            <span class="icon">✓</span>
+                            <p>Get hired faster</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Section - Login Form -->
+            <div class="login-right">
+                <!-- Creative Logo -->
+                <div class="logo-section">
+                    <div class="neon-logo-mini">
+                        <div class="neon-text-mini">NAUKRI</div>
+                        <div class="neon-underline-mini"></div>
+                    </div>
+                </div>
+
+                <!-- Tab Buttons -->
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+                    <button class="tab-btn" onclick="switchTab('register')">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <div class="form-tab active" id="login">
+                    <div class="login-form-wrapper">
+                        <form class="login-form" id="loginForm">
+                            <!-- Email Input -->
+                            <div class="form-group">
+                                <label for="loginEmail">Email Address</label>
+                                <input type="email" id="loginEmail" name="email" placeholder="Enter your email"
+                                    required>
+                                <span class="error-message" id="loginEmailError"></span>
+                            </div>
+
+                            <!-- Password Input -->
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="loginPassword" name="password"
+                                        placeholder="Enter your password" required>
+                                    <span class="password-toggle" onclick="togglePassword('loginPassword')">👁️</span>
+                                </div>
+                                <span class="error-message" id="loginPasswordError"></span>
+                            </div>
+
+                            <!-- Keep Signed In & Forgot Password -->
+                            <div class="form-footer">
+                                <div class="remember-me">
+                                    <input type="checkbox" id="remember" name="remember">
+                                    <label for="remember">Keep me signed in</label>
+                                </div>
+                                <a href="#" class="forgot-password">Forgot password?</a>
+                            </div>
+
+                            <!-- Redirect Selection -->
+                            <div class="form-group">
+                                <label for="redirectPath">After Login, Go To:</label>
+                                <select id="redirectPath" name="redirectPath" class="form-input"
+                                    style="padding: 0.75rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                                    <option value="dashboard">📊 Dashboard</option>
+                                    <option value="jobs">💼 Browse Jobs</option>
+                                    <option value="applications">📋 My Applications</option>
+                                    <option value="profile">👤 My Profile</option>
+                                </select>
+                            </div>
+
+                            <!-- Login Button -->
+                            <button type="submit" class="login-btn">Sign In</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div class="form-tab" id="register">
+                    <div class="login-form-wrapper">
+                        <form class="login-form" id="registerForm">
+                            <!-- Full Name Input -->
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="full_name" placeholder="Enter your full name"
+                                    required>
+                                <span class="error-message" id="nameError"></span>
+                            </div>
+
+                            <!-- Email Input -->
+                            <div class="form-group">
+                                <label for="registerEmail">Email Address</label>
+                                <input type="email" id="registerEmail" name="email" placeholder="Enter your email"
+                                    required>
+                                <span class="error-message" id="registerEmailError"></span>
+                            </div>
+
+                            <!-- Password Input -->
+                            <div class="form-group">
+                                <label for="registerPassword">Password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="registerPassword" name="password"
+                                        placeholder="Create a password (min 6 characters)" required>
+                                    <span class="password-toggle"
+                                        onclick="togglePassword('registerPassword')">👁️</span>
+                                </div>
+                                <span class="error-message" id="registerPasswordError"></span>
+                            </div>
+
+                            <!-- Preferred Redirect -->
+                            <div class="form-group">
+                                <label for="registerRedirect">After Registration, Go To:</label>
+                                <select id="registerRedirect" name="preferred_redirect" class="form-input"
+                                    style="padding: 0.75rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                                    <option value="dashboard">📊 Dashboard</option>
+                                    <option value="jobs">💼 Browse Jobs</option>
+                                    <option value="applications">📋 My Applications</option>
+                                    <option value="profile">👤 My Profile</option>
+                                </select>
+                            </div>
+
+                            <!-- Sign Up Button -->
+                            <button type="submit" class="login-btn">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Social Login (appears in both tabs) -->
+                <div class="divider">Or continue with</div>
+                <div class="social-login">
+                    <button class="social-btn google-btn" onclick="showComingSoon()">
+                        Google
+                    </button>
+                    <button class="social-btn linkedin-btn" onclick="showComingSoon()">
+                        LinkedIn
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="#">About</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p>&copy; 2026 Naukri Job Portal. All rights reserved.</p>
+    </footer>
+
+    <script src="../static/js/emoji-styler.js"></script>
+    <script src="../static/js/login.js"></script>
+</body>
+</html>

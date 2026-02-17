@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - Naukri Career Hub</title>
+    <link rel="stylesheet" href="../static/css/main.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-text">NAUKRI</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/dashboard" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="/jobs" class="nav-link">Jobs</a></li>
+                <li class="nav-item"><a href="/applications" class="nav-link active">Applications</a></li>
+                <li class="nav-item"><a href="/profile" class="nav-link">Profile</a></li>
+                <li class="nav-item"><a href="/logout" class="nav-link logout">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-main">
+        <!-- Sidebar -->
+        <aside class="filter-sidebar">
+            <h3>Filter Applications</h3>
+
+            <div class="filter-group">
+                <label>Application Status</label>
+                <select id="statusFilter" class="filter-select" onchange="filterApplications()">
+                    <option value="">All Status</option>
+                    <option value="applied">Applied</option>
+                    <option value="shortlisted">Shortlisted</option>
+                    <option value="interview">Interview</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Date Range</label>
+                <select id="dateFilter" class="filter-select" onchange="filterApplications()">
+                    <option value="">All Time</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                    <option value="3months">Last 3 Months</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Company Name</label>
+                <input type="text" id="companyFilter" placeholder="Search company" class="filter-input"
+                    onkeyup="filterApplications()">
+            </div>
+        </aside>
+
+        <!-- Applications Content -->
+        <main class="applications-content">
+            <div class="apps-header">
+                <h1>My Applications</h1>
+                <div class="app-stats">
+                    <span class="stat-badge">Total: 24</span>
+                    <span class="stat-badge">Shortlisted: 5</span>
+                    <span class="stat-badge">Interview: 2</span>
+                </div>
+            </div>
+
+            <!-- Applications Tabs -->
+            <div class="app-tabs">
+                <button class="tab-button active" onclick="filterByStatus('all')">All (24)</button>
+                <button class="tab-button" onclick="filterByStatus('applied')">Applied (12)</button>
+                <button class="tab-button" onclick="filterByStatus('shortlisted')">Shortlisted (5)</button>
+                <button class="tab-button" onclick="filterByStatus('interview')">Interview (2)</button>
+                <button class="tab-button" onclick="filterByStatus('rejected')">Rejected (5)</button>
+            </div>
+
+            <!-- Applications Table -->
+            <div class="applications-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Position</th>
+                            <th>Applied Date</th>
+                            <th>Status</th>
+                            <th>Last Update</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsBody">
+                        <!-- Applications will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Details Modal -->
+    <div class="modal" id="appDetailsModal">
+        <div class="modal-content modal-lg">
+            <span class="close" onclick="closeAppModal()">&times;</span>
+            <div id="appModalBody">
+                <!-- Application details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/emoji-styler.js"></script>
+    <script src="../static/js/main.js"></script>
+    <script src="../static/js/applications.js"></script>
+</body>
+
+</html>
